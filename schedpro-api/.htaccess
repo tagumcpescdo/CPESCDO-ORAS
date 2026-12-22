@@ -1,0 +1,7 @@
+Options -Indexes
+ServerSignature Off
+RewriteEngine On
+RewriteRule ^(src|vendor|tests|setup)(/|$) - [F,NC,L]
+<FilesMatch "(^\.|composer\.(json|lock)$|bootstrap\.php$)">
+    Require all denied
+</FilesMatch>
